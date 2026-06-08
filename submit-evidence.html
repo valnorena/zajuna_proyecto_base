@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subir Evidencia — ZAJUNA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sena: { DEFAULT:'#39A900', dark:'#2D8600', light:'#E8F5E0' },
+              accent: '#FF6B35',
+              dark: '#0F172A',
+            },
+            fontFamily: { inter: ['Inter','sans-serif'] },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="font-inter bg-gray-50 antialiased">
+    <div class="flex min-h-screen">
+        
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-100 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="flex flex-col h-full">
+                <!-- Logo -->
+                <div class="h-16 flex items-center gap-2 px-6 border-b border-gray-100">
+                    <img src="assets/logo.png" alt="Logo de Zajuna" class="w-8 h-8 object-contain">
+                    <span class="text-lg font-bold text-dark"><span class="text-sena tracking-widest uppercase">ZAJUNA</span></span>
+                </div>
+
+                <!-- Nav -->
+                <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+                    <a href="dashboard.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-sm transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        Inicio
+                    </a>
+                    <a href="courses.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-sena-light text-sena font-medium text-sm transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        Mis Cursos
+                    </a>
+                    <a href="calendar.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-sm transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        Calendario
+                    </a>
+                    <a href="grades.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-sm transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        Calificaciones
+                    </a>
+                    <div class="pt-4 mt-4 border-t border-gray-100">
+                        <p class="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Sofia Plus</p>
+                        <a href="support.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-sm transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            Soporte / PQRS
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- User -->
+                <div class="p-4 border-t border-gray-100">
+                    <a href="profile.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                        <div class="w-10 h-10 bg-sena-light rounded-full flex items-center justify-center">
+                            <span class="text-sena font-bold text-sm">VN</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-dark truncate">Valentina Noreña Gomez</p>
+                            <p class="text-[10px] text-gray-400 truncate tracking-tight">Aprendiz SENA</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar Overlay for mobile -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+        <!-- Main Content -->
+        <main class="flex-1 lg:ml-64 flex flex-col min-h-screen">
+            <!-- Top Bar -->
+            <header class="sticky top-0 z-20 bg-white/80 backdrop-blur-lg border-b border-gray-100 h-16 flex items-baseline md:items-center justify-between px-4 md:px-6">
+                <div class="flex items-center gap-4 h-full">
+                    <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <!-- Breadcrumbs -->
+                    <nav class="hidden sm:flex text-sm text-gray-500 font-medium whitespace-nowrap overflow-x-auto pb-2 md:pb-0 items-center">
+                        <a href="dashboard.html" class="hover:text-sena">Inicio</a>
+                        <span class="mx-2 text-gray-300">/</span>
+                        <a href="courses.html" class="hover:text-sena">Mis Cursos</a>
+                        <span class="mx-2 text-gray-300">/</span>
+                        <a href="course1.html" class="hover:text-sena truncate max-w-[150px]">ADSO - Fase 1</a>
+                        <span class="mx-2 text-gray-300">/</span>
+                        <span class="text-dark">Entrega Evidencia</span>
+                    </nav>
+                </div>
+                <div class="flex items-center gap-2 md:gap-3 py-2 md:py-0">
+                    <button class="relative p-2 rounded-xl hover:bg-gray-100 transition-colors">
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    </button>
+                    <a href="profile.html" class="w-8 h-8 md:w-9 md:h-9 bg-sena-light rounded-full flex items-center justify-center shrink-0">
+                        <span class="text-sena font-bold text-xs md:text-sm">VN</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="p-4 md:p-8 max-w-4xl mx-auto w-full flex-grow">
+                
+                <div class="mb-8">
+                    <h1 class="text-2xl md:text-3xl font-extrabold text-dark mb-2 tracking-tight">Envío de Evidencia <span class="text-sena hidden sm:inline">Actividad 3</span></h1>
+                    <p class="text-gray-500 text-sm md:text-base">GA1-220501092-AA2-EV01: Especificación de Requerimientos del Sistema (SRS).</p>
+                </div>
+
+                <!-- Callout Alert (Anti-Fraud Policy) -->
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-5 mb-8 flex gap-4 items-start shadow-sm relative overflow-hidden">
+                    <div class="absolute right-0 top-0 opacity-10">
+                        <svg class="w-32 h-32 text-indigo-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                    </div>
+                    <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 shrink-0 relative z-10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="font-bold text-indigo-900 mb-1">Análisis de Similitud Activo (Turnitin Policy)</h4>
+                        <p class="text-sm text-indigo-800/80 leading-relaxed">
+                            Al enviar este documento certificas que es de tu autoría intelectual. El sistema del SENA validará las fuentes del documento con <em>bases de datos web y trabajos históricos</em>. Si se detecta un porcentaje de similitud indebido (Plagio) sin las respectivas normas APA, el trabajo será reprobado automáticamente.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Upload Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-8 mb-8">
+                    
+                    <h3 class="text-lg font-bold text-dark mb-4">Adjuntar archivos</h3>
+                    
+                    <!-- Drag & drop area -->
+                    <div id="dropzone" class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:bg-gray-50 hover:border-sena transition-all duration-300 cursor-pointer mb-6 group">
+                        <div class="w-16 h-16 bg-gray-100 text-gray-400 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-sena-light group-hover:text-sena transition-colors">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                        </div>
+                        <h4 class="text-base font-bold text-gray-700 mb-1 group-hover:text-sena transition-colors">Arrastra tus archivos aquí</h4>
+                        <p class="text-sm text-gray-500 mb-4">O dale clic para buscar en tu dispositivo</p>
+                        
+                        <div class="flex flex-wrap justify-center gap-2 text-[11px] font-medium text-gray-400">
+                            <span class="bg-gray-100 px-2 py-1 rounded">Max 25 MB</span>
+                            <span class="bg-gray-100 px-2 py-1 rounded">.PDF</span>
+                            <span class="bg-gray-100 px-2 py-1 rounded">.DOCX</span>
+                            <span class="bg-gray-100 px-2 py-1 rounded">.ZIP</span>
+                        </div>
+                        <input type="file" id="file-input" class="hidden" multiple accept=".pdf,.doc,.docx,.zip,.rar">
+                    </div>
+
+                    <!-- File list simulator -->
+                    <div id="file-list" class="space-y-3 mb-6 hidden">
+                        <!-- JS Will append here -->
+                    </div>
+
+                    <!-- External Link Alternate -->
+                    <div class="border-t border-gray-100 pt-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Adjuntar enlace externo (Opcional)</label>
+                        <p class="text-xs text-gray-500 mb-3">Si tu evidencia es un video pesado o un repositorio (GitHub, Drive, YouTube), pega el enlace público aquí.</p>
+                        <div class="relative">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                            <input type="url" placeholder="https://..." class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-sena/30 focus:border-sena outline-none transition-all text-sm">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Instructor Comments Area -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-8 mb-8">
+                    <label class="block text-lg font-bold text-dark mb-4">Comentarios para el instructor</label>
+                    <textarea rows="4" placeholder="Escribe aquí observaciones, justificaciones o notas que deseas que tu instructor lea antes de calificar tu evidencia..." class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-sena/30 focus:border-sena outline-none transition-all text-sm resize-none"></textarea>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col-reverse sm:flex-row justify-end gap-4 mt-8">
+                    <a href="course1.html" class="px-6 py-3 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-colors text-center text-sm shadow-sm">
+                        Cancelar envío
+                    </a>
+                    <button id="submit-btn" class="px-8 py-3 bg-sena text-white font-semibold rounded-xl hover:bg-sena-dark shadow-lg shadow-sena/20 transition-all duration-300 flex items-center justify-center gap-2 text-sm focus:outline-none">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Confirmar y Subir Evidencia
+                    </button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Frontend Upload Logic Simulation -->
+    <script>
+        // Sidebar Toggle Mobile
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            sidebarOverlay.classList.toggle('hidden');
+        }
+
+        if(mobileMenuToggle) mobileMenuToggle.addEventListener('click', toggleSidebar);
+        if(sidebarOverlay) sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        // Upload Logic
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('file-input');
+        const fileList = document.getElementById('file-list');
+        const submitBtn = document.getElementById('submit-btn');
+
+        // Click to open OS dialog
+        dropzone.addEventListener('click', () => fileInput.click());
+
+        // File selection handler
+        fileInput.addEventListener('change', handleFiles);
+
+        // Drag & Drop events
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('border-sena', 'bg-sena-light/50');
+        });
+
+        dropzone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('border-sena', 'bg-sena-light/50');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('border-sena', 'bg-sena-light/50');
+            const files = e.dataTransfer.files;
+            if(files.length > 0) processFiles(files);
+        });
+
+        function handleFiles() {
+            if(this.files.length > 0) processFiles(this.files);
+        }
+
+        function processFiles(files) {
+            fileList.classList.remove('hidden');
+            Array.from(files).forEach(file => {
+                // Mock visual file creation
+                const fileSize = (file.size / (1024*1024)).toFixed(2);
+                const fileHtml = `
+                    <div class="flex items-center justify-between bg-white border border-gray-200 rounded-lg p-3 animate-fade-in-down">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gray-100 rounded flex items-center justify-center text-gray-500">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-dark truncate max-w-[200px] sm:max-w-xs">${file.name}</p>
+                                <p class="text-xs text-gray-400">${fileSize} MB · Subido al servidor</p>
+                            </div>
+                        </div>
+                        <button type="button" class="text-gray-400 hover:text-red-500 transition-colors" onclick="this.parentElement.remove()">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                    </div>
+                `;
+                fileList.insertAdjacentHTML('beforeend', fileHtml);
+            });
+        }
+
+        // Submit Simulator
+        submitBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if(fileList.children.length === 0 && document.querySelector('input[type="url"]').value === '') {
+                alert("Debes adjuntar al menos un archivo o enlace para guardar la evidencia.");
+                return;
+            }
+
+            const originalText = this.innerHTML;
+            this.innerHTML = '<svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Enviando e insertando Turnitin...';
+            this.classList.add('cursor-wait', 'opacity-80');
+            
+            setTimeout(() => {
+                alert("Evidencia subida exitosamente con folio temporal: #FT-8472. Serás redirigido al curso.");
+                window.location.href = 'course1.html';
+            }, 2500);
+        });
+
+        // Add CSS for fade in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInDown {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in-down { animation: fadeInDown 0.3s ease-out; }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

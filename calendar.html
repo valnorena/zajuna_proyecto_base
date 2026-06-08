@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario — ZAJUNA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      tailwind.config = {
+        theme: { extend: {
+          colors: { sena:{DEFAULT:'#39A900',dark:'#2D8600',light:'#E8F5E0'}, accent:'#FF6B35', dark:'#0F172A' },
+          fontFamily: { inter:['Inter','sans-serif'] }
+        }}
+      }
+    </script>
+</head>
+<body class="font-inter bg-gray-50 antialiased">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-100 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="flex flex-col h-full">
+                <!-- Logo -->
+                <div class="h-16 flex items-center gap-2 px-6 border-b border-gray-100">
+                    <img src="assets/logo.png" alt="Logo de Zajuna" class="w-8 h-8  object-contain">
+                    <span class="text-lg font-bold text-dark"><span class="text-sena tracking-widest uppercase">ZAJUNA</span></span>
+                </div>
+                <!-- Nav -->
+                <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+                    <a href="dashboard.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-sm transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        Inicio
+                    </a>
+                    <a href="courses.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-sm transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        Mis Cursos
+                    </a>
+                    <a href="calendar.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl bg-sena-light text-sena font-medium text-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        Calendario
+                    </a>
+                    <a href="grades.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-sm transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        Calificaciones
+                    </a>
+                    <a href="certificates.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-sm transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Certificados
+                    </a>
+                    <div class="pt-4 mt-4 border-t border-gray-100">
+                        <p class="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Sofia Plus</p>
+                        <a href="enrollment.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-sm transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                            Estado de Matrícula
+                        </a>
+                        <a href="support.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-sm transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            Soporte
+                        </a>
+                    </div>
+                </nav>
+                <div class="p-4 border-t border-gray-100">
+                    <a href="profile.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                        <div class="w-10 h-10 bg-sena-light rounded-full flex items-center justify-center">
+                            <span class="text-sena font-bold text-sm">VN</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-dark truncate">Valentina Noreña</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </aside>
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Main Content -->
+        <main class="flex-1 lg:ml-64">
+            <header class="sticky top-0 z-20 bg-white/80 backdrop-blur-lg border-b border-gray-100 h-16 flex items-center justify-between px-6">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                    <h1 class="text-lg font-bold text-dark">Calendario Académico</h1>
+                </div>
+                <button class="px-4 py-2 text-sm font-medium text-white bg-sena rounded-xl hover:bg-sena-dark transition-all">+ Nuevo evento</button>
+            </header>
+
+            <div class="p-6 max-w-7xl mx-auto">
+                <div class="bg-white rounded-2xl border border-gray-100 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 id="calendar-month-year" class="text-xl font-bold text-dark"></h2>
+                        <div class="flex gap-2">
+                            <button id="prev-month" class="p-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+                            <button id="next-month" class="p-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+                        </div>
+                    </div>
+                    <!-- Calendar Grid injected by JS -->
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-px bg-gray-200 border border-gray-200 rounded-xl overflow-hidden">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('sidebar-overlay').classList.toggle('hidden'); }
+
+    // Dynamic Calendar Implementation
+    const events = [
+        { title: 'Entrega Frontend', date: '2026-03-05', bg: 'bg-sena-light', text: 'text-sena' },
+        { title: 'Cierre Foro', date: '2026-03-22', bg: 'bg-red-100', text: 'text-red-700' },
+        { title: 'Sesión Síncrona', date: '2026-03-22', bg: 'bg-blue-100', text: 'text-blue-700' },
+        { title: 'Evidencia Proyecto', date: '2026-03-23', bg: 'bg-orange-100', text: 'text-orange-700' },
+        { title: 'Evaluación Final', date: '2026-04-15', bg: 'bg-sena-light', text: 'text-sena' }
+    ];
+
+    // Find the latest due date among all events to limit the calendar logic
+    const lastEventDate = new Date(Math.max(...events.map(e => new Date(e.date + "T00:00:00"))));
+    
+    // Set to current date
+    let currentDate = new Date();
+
+    function renderCalendar(date) {
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        
+        const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        document.getElementById('calendar-month-year').textContent = `${monthNames[month]} ${year}`;
+        
+        // Limit NEXT button up until the month of the last event
+        const btnNext = document.getElementById('next-month');
+        if (year > lastEventDate.getFullYear() || (year === lastEventDate.getFullYear() && month >= lastEventDate.getMonth())) {
+            btnNext.disabled = true;
+            btnNext.classList.add('opacity-50', 'cursor-not-allowed');
+            btnNext.classList.remove('hover:bg-gray-50');
+        } else {
+            btnNext.disabled = false;
+            btnNext.classList.remove('opacity-50', 'cursor-not-allowed');
+            btnNext.classList.add('hover:bg-gray-50');
+        }
+
+        const grid = document.getElementById('calendar-grid');
+        grid.innerHTML = `
+            <div class="bg-gray-50 p-3 text-center text-sm font-semibold text-gray-500">Lun</div>
+            <div class="bg-gray-50 p-3 text-center text-sm font-semibold text-gray-500">Mar</div>
+            <div class="bg-gray-50 p-3 text-center text-sm font-semibold text-gray-500">Mié</div>
+            <div class="bg-gray-50 p-3 text-center text-sm font-semibold text-gray-500">Jue</div>
+            <div class="bg-gray-50 p-3 text-center text-sm font-semibold text-gray-500">Vie</div>
+            <div class="bg-gray-50 p-3 text-center text-sm font-semibold text-gray-500">Sáb</div>
+            <div class="bg-gray-50 p-3 text-center text-sm font-semibold text-gray-500">Dom</div>
+        `;
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        // Adjust JS Day (0=Sun) to Lun=0, Dom=6
+        let emptyDays = firstDay === 0 ? 6 : firstDay - 1;
+        const prevMonthDays = new Date(year, month, 0).getDate();
+        
+        // Render empty slots for prev month
+        for(let i = emptyDays; i > 0; i--) {
+            grid.innerHTML += `<div class="bg-gray-50/50 min-h-[120px] p-3 text-gray-400"><span class="text-sm">${prevMonthDays - i + 1}</span></div>`;
+        }
+
+        const today = new Date();
+        
+        // Render month days
+        for(let day = 1; day <= daysInMonth; day++) {
+            const currentDayStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const dayEvents = events.filter(e => e.date === currentDayStr);
+            
+            let classes = "bg-white min-h-[120px] p-3 transition-colors hover:bg-gray-50/30";
+            let spanClasses = "text-sm font-medium text-gray-700";
+            
+            // Highlight today visually
+            if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                classes = "bg-sena-light min-h-[120px] p-3 ring-inset ring-2 ring-sena transition-colors hover:bg-[#e1f5d5]";
+                spanClasses = "text-sm font-bold text-sena";
+            }
+
+            let eventsHtml = dayEvents.map(e => `<div class="mt-1.5 p-1.5 text-[11px] leading-tight ${e.bg} ${e.text} rounded mb-1 font-medium truncate border border-black/5" title="${e.title}">${e.title}</div>`).join('');
+            
+            grid.innerHTML += `
+                <div class="${classes}">
+                    <span class="${spanClasses}">${day}</span>
+                    <div class="mt-1">${eventsHtml}</div>
+                </div>
+            `;
+        }
+        
+        // Render tail slots
+        const totalCells = emptyDays + daysInMonth;
+        const tailEmptyDays = (7 - (totalCells % 7)) % 7;
+        for(let i = 1; i <= tailEmptyDays; i++) {
+            grid.innerHTML += `<div class="bg-gray-50/50 min-h-[120px] p-3 text-gray-400"><span class="text-sm">${i}</span></div>`;
+        }
+    }
+
+    document.getElementById('prev-month').addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar(currentDate);
+    });
+
+    document.getElementById('next-month').addEventListener('click', () => {
+        const nextD = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+        // Only advance if next month doesn't exceed last event's month
+        if (!(nextD.getFullYear() > lastEventDate.getFullYear() || (nextD.getFullYear() === lastEventDate.getFullYear() && nextD.getMonth() > lastEventDate.getMonth()))) {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar(currentDate);
+        }
+    });
+
+    // Initial render
+    renderCalendar(currentDate);
+    </script>
+</body>
+</html>
+

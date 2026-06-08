@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Ayuda — ZAJUNA</title>
+    <meta name="description" content="Centro de ayuda y soporte técnico Zajuna. Encuentra respuestas a preguntas frecuentes sobre acceso, uso de la plataforma y subida de archivos.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sena: { DEFAULT:'#39A900', dark:'#2D8600', light:'#E8F5E0' },
+              accent: '#FF6B35',
+              dark: '#0F172A',
+            },
+            fontFamily: { inter: ['Inter','sans-serif'] },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="font-inter text-gray-800 antialiased bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="assets/logo.png" alt="Logo de Zajuna" class="w-9 h-9 object-contain">
+                <span class="text-xl font-bold text-dark"><span class="text-sena tracking-widest uppercase">ZAJUNA</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-sm font-medium hover:text-sena transition-colors">Inicio</a>
+                <a href="programs.html" class="text-sm font-medium hover:text-sena transition-colors">Oferta Educativa</a>
+                <a href="faq.html" class="text-sm font-bold text-sena border-b-2 border-sena pb-1">Centro de Ayuda</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="login.html" class="hidden md:inline-flex px-5 py-2 text-sm font-semibold text-sena border-2 border-sena rounded-full hover:bg-sena hover:text-white transition-all duration-300">Iniciar sesión</a>
+                <a href="register.html" class="px-5 py-2 text-sm font-semibold text-white bg-sena rounded-full hover:bg-sena-dark transition-all duration-300 shadow-lg shadow-sena/25">Registrarse</a>
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600 hover:text-sena" aria-label="Menú">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 shadow-lg absolute w-full left-0">
+            <a href="index.html" class="block text-sm font-medium hover:text-sena">Inicio</a>
+            <a href="programs.html" class="block text-sm font-medium hover:text-sena">Oferta Educativa</a>
+            <a href="faq.html" class="block text-sm font-bold text-sena">Centro de Ayuda</a>
+            <hr class="border-gray-100">
+            <a href="login.html" class="block text-sm font-semibold text-sena">Iniciar sesión</a>
+            <a href="register.html" class="block text-sm font-semibold text-sena">Registrarse</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-grow pt-16">
+        
+        <!-- Hero Section FAQ -->
+        <section class="bg-sena-light py-16 relative overflow-hidden border-b border-gray-200">
+            <div class="relative max-w-4xl mx-auto px-6 text-center">
+                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm shadow-sena/10">
+                    <svg class="w-8 h-8 text-sena" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-extrabold text-dark mb-4 drop-shadow-sm">Ayuda y Soporte Técnico</h1>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto mb-8">Encuentra respuestas rápidas a los problemas más comunes, tutoriales de uso y reglas de la plataforma Zajuna.</p>
+                
+                <!-- Quick Search FAQ -->
+                <div class="relative max-w-xl mx-auto">
+                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" id="faq-search" placeholder="Escribe tu duda o palabra clave..." class="w-full pl-12 pr-4 py-4 bg-white border border-gray-200 rounded-xl shadow-lg shadow-gray-200/50 focus:bg-white focus:ring-2 focus:ring-sena/30 focus:border-sena outline-none transition-all">
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Categories & Accordion -->
+        <section class="max-w-4xl mx-auto px-6 py-16">
+            
+            <!-- Acceso y Soporte Técnico -->
+            <div class="faq-category mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-lg bg-orange-100 text-accent flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-dark">Acceso y Soporte Técnico</h2>
+                </div>
+                <div class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-200 hover:border-sena/30 transition-colors shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none">
+                            <span class="font-semibold text-gray-800">¿Cómo restablezco mi contraseña de ingreso?</span>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                            Debes ir a la pantalla de Inicio de Sesión y hacer clic en "¿Olvidaste tu contraseña?". Se te pedirá tu número de documento y te enviaremos un código PIN de recuperación al correo institucional (@misena.edu.co) que tienes registrado en Sofia Plus.
+                        </div>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-200 hover:border-sena/30 transition-colors shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none">
+                            <span class="font-semibold text-gray-800">No tengo acceso al correo institucional, ¿qué hago?</span>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                            Si perdiste acceso a tu correo institucional, durante el flujo de recuperación de clave podrás elegir la opción "No tengo acceso a este correo". Te obligará a responder tus preguntas de seguridad registradas al momento de tu matrícula para enviarte el código a tu correo secundario.
+                        </div>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-200 hover:border-sena/30 transition-colors shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none">
+                            <span class="font-semibold text-gray-800">¿Qué es Sofia Plus y por qué necesito ambos?</span>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                            Sofia Plus es el sistema administrativo del SENA donde se gestionan las matrículas, información académica oficial y cerficaciones. Zajuna, por otro lado, es el LMS (Sistema de Gestión de Aprendizaje) donde verás las clases, foros y subirás las tareas. Ahora, con un solo inicio de sesión entras a ambos.
+                        </div>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-200 hover:border-sena/30 transition-colors shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none">
+                            <span class="font-semibold text-gray-800">¿A qué líneas de atención puedo llamar si la plataforma falla?</span>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                            Puedes comunicarte a la línea nacional gratuita 018000-910-270. Si te encuentras en Bogotá, puedes marcar al (601) 343-0111 de lunes a viernes entre las 7:00 AM y 7:00 PM.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Uso de la Plataforma -->
+            <div class="faq-category mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-dark">Uso de la Plataforma (LMS)</h2>
+                </div>
+                <div class="space-y-4">
+                    <!-- Q5 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-200 hover:border-sena/30 transition-colors shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none">
+                            <span class="font-semibold text-gray-800">Soy estudiante de primer ingreso. ¿Cómo encuentro mis notas?</span>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                            Una vez inicies sesión, ve al menú lateral izquierdo y haz clic en la opción "Calificaciones". Allí verás un historial consolidado. Así mismo, si entras a un curso específico, también verás una pestaña llamada "Calificaciones" que desglosa las notas correspondientes únicamente a esa asignatura (Actividades, Foros, RAP).
+                        </div>
+                    </div>
+                    <!-- Q6 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-200 hover:border-sena/30 transition-colors shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none">
+                            <span class="font-semibold text-gray-800">¿Dónde aparecen los anuncios del instructor?</span>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                            Los anuncios importantes aparecen inmediatamente en tu Dashboard (pantalla principal) en la barra del lado derecho. Alternativamente, puedes ingresar a tu curso y navegar hacia la pestaña "Anuncios" para encontrar todo el historial de avisos de cada fase.
+                        </div>
+                    </div>
+                    <!-- Q7 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-200 hover:border-sena/30 transition-colors shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none">
+                            <span class="font-semibold text-gray-800">¿Qué significa el estado "Pendiente" o "Condicionado"?</span>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                            "Pendiente" significa que has enviado la actividad pero el instructor aún no la ha calificado. "Condicionado" advierte que has fallado en algunos criterios de evaluación y generalmente implica la creación de un plan de mejora por la coordinación académica para recuperar esa competencia.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subidas y Entregas -->
+            <div class="faq-category">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-lg bg-green-100 text-sena flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-dark">Subida de Evidencias y Tareas</h2>
+                </div>
+                <div class="space-y-4">
+                    <!-- Q8 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-200 hover:border-sena/30 transition-colors shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none">
+                            <span class="font-semibold text-gray-800">¿Cuál es el tamaño máximo permitido y qué formatos aceptan?</span>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                            El límite oficial por cada entrega es de <strong>25 Megabytes (MB)</strong>. El sistema acepta nativamente extensiones `.pdf`, `.docx`, `.xlsx`, `.pptx` y paquetes comprimidos `.zip` o `.rar`. Para archivos de video o proyectos de software más pesados, recomendamos adjuntar un documento PDF con un link de YouTube o un link de repositorio de código (como GitHub o GitLab).
+                        </div>
+                    </div>
+                    <!-- Q9 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-200 hover:border-sena/30 transition-colors shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none">
+                            <span class="font-semibold text-gray-800">¿Qué pasa si mi módulo bloquea la subida por "Plagio detectado"?</span>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                            La plataforma Zajuna cuenta con integración antifraude (similitud de textos). Si el sistema detecta que más del 60% de tu documento pertenece textualmente a contenido de internet no citado, te bloqueará la prueba por deshonestidad académica y asignará la nota automática deficiente. Debes utilizar normas APA al citar tus trabajos.
+                        </div>
+                    </div>
+                    <!-- Q10 -->
+                    <div class="faq-item bg-white rounded-xl border border-gray-200 hover:border-sena/30 transition-colors shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none">
+                            <span class="font-semibold text-gray-800">Me equivoqué de archivo al subir evidencia. ¿Puedo reemplazarlo?</span>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                            Sí. Mientras te encuentres dentro del tiempo límite exigido y la actividad siga "abierta" (antes de la fecha de cierre definitiva), tendrás un botón que dice "Eliminar archivo entregado" para poder sustituirlo. Si el tiempo venció, deberás contactar a tu instructor de área por un Anuncio de mensajería directa u oficial para que abra un canal excepcional para ti (con posible sanción de nota por retraso).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boton CTA Soporte -->
+            <div class="mt-16 bg-gradient-to-r from-dark to-slate-800 rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between shadow-xl shadow-gray-200">
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold text-white mb-2">¿No resolviste tu duda?</h3>
+                    <p class="text-gray-400">Nuestro equipo de soporte está 24/7 dispuesto a apoyarte y crear un Ticket PQRS.</p>
+                </div>
+                <a href="login.html" class="px-8 py-3.5 bg-sena text-white font-semibold rounded-xl hover:bg-sena-dark transition-all duration-300 shadow-lg shadow-sena/25 whitespace-nowrap">Crear PQRS o Ticket</a>
+            </div>
+            
+        </section>
+
+    </main>
+
+    <!-- Footer (Mismo layout de la página principal) -->
+    <footer class="bg-white border-t border-gray-100 pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="assets/logo.png" alt="Logo de Zajuna" class="w-8 h-8 object-contain">
+                        <span class="text-xl font-bold text-dark"><span class="text-sena tracking-widest uppercase">ZAJUNA</span></span>
+                    </a>
+                    <p class="text-gray-500 text-sm mb-6 max-w-sm">
+                        Sistema integral para la gestión del aprendizaje, articulado con Sofia Plus para brindar la mejor experiencia a los aprendices SENA.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-dark mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="programs.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Oferta Educativa</a></li>
+                        <li><a href="login.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Ingresar a LMS</a></li>
+                        <li><a href="faq.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Centro de ayuda</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-dark mb-4">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="terms.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Términos de uso</a></li>
+                        <li><a href="privacy.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Política de privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-400">
+                <p>© 2026 Servicio Nacional de Aprendizaje SENA - Todos los derechos reservados.</p>
+                <div class="mt-4 md:mt-0 flex items-center gap-4">
+                    <a href="#" class="hover:text-sena transition-colors">Facebook</a>
+                    <a href="#" class="hover:text-sena transition-colors">Twitter</a>
+                    <a href="#" class="hover:text-sena transition-colors">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            if(menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('animate-fade-in-down');
+            } else {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Accordion functionality for FAQ
+        const toggles = document.querySelectorAll('.faq-toggle');
+        
+        toggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                // Determine if we're opening or closing the clicked element
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('svg');
+                const isOpening = content.classList.contains('hidden');
+                
+                // First close all active accordions for a cleaner UX
+                toggles.forEach(otherToggle => {
+                    const otherContent = otherToggle.nextElementSibling;
+                    const otherIcon = otherToggle.querySelector('svg');
+                    
+                    if(otherToggle !== toggle && !otherContent.classList.contains('hidden')) {
+                        otherContent.classList.add('hidden');
+                        otherIcon.classList.remove('rotate-180');
+                        otherToggle.classList.remove('bg-gray-50');
+                    }
+                });
+
+                // Toggle logic
+                if (isOpening) {
+                    content.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                    toggle.classList.add('bg-gray-50');
+                } else {
+                    content.classList.add('hidden');
+                    icon.classList.remove('rotate-180');
+                    toggle.classList.remove('bg-gray-50');
+                }
+            });
+        });
+
+        // Simple Search filter for FAQ
+        const searchInput = document.getElementById('faq-search');
+        if(searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const term = e.target.value.toLowerCase();
+                const items = document.querySelectorAll('.faq-item');
+                let anyVisible = false;
+
+                items.forEach(item => {
+                    // Check if question text or answer logic matches
+                    const text = item.textContent.toLowerCase();
+                    if(text.includes(term)) {
+                        item.classList.remove('hidden');
+                        anyVisible = true;
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+
+                // Hide empty categories visual containers
+                document.querySelectorAll('.faq-category').forEach(cat => {
+                    const visibleItems = cat.querySelectorAll('.faq-item:not(.hidden)');
+                    if(visibleItems.length === 0) {
+                        cat.classList.add('hidden');
+                    } else {
+                        cat.classList.remove('hidden');
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>

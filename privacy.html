@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidad y Habeas Data — ZAJUNA</title>
+    <meta name="description" content="Política de privacidad institucional y tratamiento de datos personales conforme al manual de Habeas Data SENA.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sena: { DEFAULT:'#39A900', dark:'#2D8600', light:'#E8F5E0' },
+              accent: '#FF6B35',
+              dark: '#0F172A',
+            },
+            fontFamily: { inter: ['Inter','sans-serif'] },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="font-inter text-gray-800 antialiased bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="assets/logo.png" alt="Logo de Zajuna" class="w-9 h-9 object-contain">
+                <span class="text-xl font-bold text-dark"><span class="text-sena tracking-widest uppercase">ZAJUNA</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-sm font-medium hover:text-sena transition-colors">Inicio</a>
+                <a href="programs.html" class="text-sm font-medium hover:text-sena transition-colors">Oferta Educativa</a>
+                <a href="faq.html" class="text-sm font-medium hover:text-sena transition-colors">Centro de Ayuda</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="login.html" class="hidden md:inline-flex px-5 py-2 text-sm font-semibold text-sena border-2 border-sena rounded-full hover:bg-sena hover:text-white transition-all duration-300">Iniciar sesión</a>
+                <a href="register.html" class="px-5 py-2 text-sm font-semibold text-white bg-sena rounded-full hover:bg-sena-dark transition-all duration-300 shadow-lg shadow-sena/25">Registrarse</a>
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600 hover:text-sena" aria-label="Menú">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 shadow-lg absolute w-full left-0">
+            <a href="index.html" class="block text-sm font-medium hover:text-sena">Inicio</a>
+            <a href="programs.html" class="block text-sm font-medium hover:text-sena">Oferta Educativa</a>
+            <a href="faq.html" class="block text-sm font-medium hover:text-sena">Centro de Ayuda</a>
+            <hr class="border-gray-100">
+            <a href="login.html" class="block text-sm font-semibold text-sena">Iniciar sesión</a>
+            <a href="register.html" class="block text-sm font-semibold text-sena">Registrarse</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-grow pt-16">
+        
+        <!-- Header Documento -->
+        <div class="bg-gradient-to-tr from-sena-dark to-sena pt-16 pb-24 text-center px-6">
+            <div class="max-w-3xl mx-auto flex flex-col items-center">
+                <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-6 backdrop-blur">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4">Privacidad y Tratamiento de Datos</h1>
+                <p class="text-white/80 text-lg font-medium">Cumplimiento del manual de Habeas Data, Ley Estatutaria 1581 de 2012.</p>
+            </div>
+        </div>
+
+        <!-- Cuerpo Legal -->
+        <article class="max-w-4xl mx-auto px-6 -mt-12 mb-20">
+            <div class="bg-white rounded-2xl shadow-xl shadow-gray-200/50 p-8 md:p-12 border border-gray-100 text-gray-700 leading-relaxed space-y-8 text-sm md:text-base">
+                
+                <section>
+                    <h2 class="text-2xl font-bold text-dark mb-4 border-b border-gray-100 pb-3">Objetivo de la Política</h2>
+                    <p class="mb-4">
+                        Con base en lo dispuesto por el <strong>Artículo 15 de la Constitución Política Nacional</strong> y la Ley Estatutaria 1581 de 2012 de Colombia, el Servicio Nacional de Aprendizaje informa a los Aprendices e Instructores que la plataforma Zajuna captura biográfica con estrictos protocolos de confidencialidad y aseguramiento digital en servidores del Estado.
+                    </p>
+                    <p>
+                        Pellentesque elementum ut odio at condimentum. Vestibulum condimentum ex et commodo efficitur. Integer vulputate mauris diam, aliquet pharetra urna maximus id. Sed imperdiet, ipsum vitae ultrices feugiat, turpis leo varius elit, a tristique magna enim sit amet ipsum.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold text-dark mb-4 border-b border-gray-100 pb-3">Recolección de Información Biométrica y Documental</h2>
+                    <p class="mb-4">
+                        Donec euismod urna quis lorem dapibus tempus. Mauris a sem ac tortor scelerisque scelerisque at et ante. Praesent ut lacus diam. Zajuna recolecta datos como:
+                    </p>
+                    <div class="bg-gray-50 border border-gray-200 p-6 rounded-xl columns-1 md:columns-2 gap-8 marker:text-sena mb-4">
+                        <ul class="list-disc pl-6 space-y-2">
+                            <li>Tipo y Número de Identificación</li>
+                            <li>Registros fotográficos (Módulo Perfil)</li>
+                            <li>Trazabilidad de Direcciones IP de Matrícula</li>
+                            <li>Certificados de calificaciones previos</li>
+                            <li>Notas médicas y PQRS ingresados al soporte</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold text-dark mb-4 border-b border-gray-100 pb-3">Uso Estratégico y Confidencialidad</h2>
+                    <p class="mb-4">
+                        Maecenas aliquet vulputate tincidunt. Aliquam efficitur tellus at lorem pulvinar, non cursus massa pretium. Zajuna utilizará estos datos exclusivamente con fines estadísticos internos del SENA y para validar la veracidad de los títulos formativos.
+                    </p>
+                    <p>
+                        Aenean imperdiet congue turpis vehicula faucibus. Cras tempor orci sed turpis tempor, at sollicitudin magna scelerisque. Fusce ullamcorper iaculis interdum. Morbi vel tellus a ligula semper sagittis sit amet ac orci.
+                    </p>
+                </section>
+
+                <section>
+                    <div class="bg-sena-light/50 border-l-4 border-sena p-6 rounded-r-xl">
+                        <h3 class="font-bold text-sena-dark text-lg mb-2 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Ejercicio del Habeas Data
+                        </h3>
+                        <p class="text-sena-dark/80 text-sm mb-3">Conforme a la figura del Hábeas Data en Colombia, el Titular de los datos (Aprendiz) tendrá pleno derecho para:</p>
+                        <ol class="list-decimal pl-5 text-sm text-sena-dark/80 space-y-1">
+                            <li>Conocer, actualizar y rectificar sus datos personales mediante su Oficial de Sofia Plus.</li>
+                            <li>Solicitar prueba de la autorización otorgada al SENA al inicio de su matrícula técnica.</li>
+                            <li>Ser informado respecto del uso de sus datos por parte de instructores o coordinadores a través de ZAJUNA.</li>
+                            <li>Revocar su autorización de base de datos inter-institucional, lo que implicará la suspensión automática de sus servicios LMS.</li>
+                        </ol>
+                    </div>
+                </section>
+
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="assets/logo.png" alt="Logo de Zajuna" class="w-8 h-8 object-contain">
+                        <span class="text-xl font-bold text-dark"><span class="text-sena tracking-widest uppercase">ZAJUNA</span></span>
+                    </a>
+                    <p class="text-gray-500 text-sm mb-6 max-w-sm">
+                        Sistema integral para la gestión del aprendizaje, articulado con Sofia Plus para brindar la mejor experiencia a los aprendices SENA.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-dark mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="programs.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Oferta Educativa</a></li>
+                        <li><a href="login.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Ingresar a LMS</a></li>
+                        <li><a href="faq.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Centro de ayuda</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-dark mb-4">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="terms.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Términos de uso</a></li>
+                        <li><a href="privacy.html" class="text-sena font-medium text-sm transition-colors">Política de privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-400">
+                <p>© 2026 Servicio Nacional de Aprendizaje SENA - Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            if(menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta Educativa — ZAJUNA</title>
+    <meta name="description" content="Busca y encuentra el programa de formación ideal para tu futuro profesional en SENA Zajuna.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sena: { DEFAULT:'#39A900', dark:'#2D8600', light:'#E8F5E0' },
+              accent: '#FF6B35',
+              dark: '#0F172A',
+            },
+            fontFamily: { inter: ['Inter','sans-serif'] },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="font-inter text-gray-800 antialiased bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="assets/logo.png" alt="Logo de Zajuna" class="w-9 h-9 object-contain">
+                <span class="text-xl font-bold text-dark"><span class="text-sena tracking-widest uppercase">ZAJUNA</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-sm font-medium hover:text-sena transition-colors">Inicio</a>
+                <a href="programs.html" class="text-sm font-bold text-sena border-b-2 border-sena pb-1">Oferta Educativa</a>
+                <a href="faq.html" class="text-sm font-medium hover:text-sena transition-colors">Centro de Ayuda</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="login.html" class="hidden md:inline-flex px-5 py-2 text-sm font-semibold text-sena border-2 border-sena rounded-full hover:bg-sena hover:text-white transition-all duration-300">Iniciar sesión</a>
+                <a href="register.html" class="px-5 py-2 text-sm font-semibold text-white bg-sena rounded-full hover:bg-sena-dark transition-all duration-300 shadow-lg shadow-sena/25">Registrarse</a>
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600 hover:text-sena" aria-label="Menú">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 shadow-lg absolute w-full left-0">
+            <a href="index.html" class="block text-sm font-medium hover:text-sena">Inicio</a>
+            <a href="programs.html" class="block text-sm font-bold text-sena">Oferta Educativa</a>
+            <a href="faq.html" class="block text-sm font-medium hover:text-sena">Centro de Ayuda</a>
+            <hr class="border-gray-100">
+            <a href="login.html" class="block text-sm font-semibold text-sena">Iniciar sesión</a>
+            <a href="register.html" class="block text-sm font-semibold text-sena">Registrarse</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-grow pt-16">
+        <!-- Hero Section Minimal -->
+        <section class="bg-gradient-to-br from-dark via-gray-900 to-sena-dark py-16 relative overflow-hidden">
+            <!-- Background Decoration -->
+            <div class="absolute inset-0 opacity-10" style="background-image:url('data:image/svg+xml,%3Csvg width=60 height=60 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M30 0L60 30L30 60L0 30z%22 fill=%22none%22 stroke=%22%2339A900%22 stroke-width=%220.5%22/%3E%3C/svg%3E');"></div>
+            
+            <div class="relative max-w-7xl mx-auto px-6 text-center">
+                <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4">Encuentra tu programa de formación</h1>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">Explora nuestro catálogo de programas presenciales y virtuales. Filtra por áreas de interés, nivel académico y modalidad para comenzar tu camino profesional.</p>
+            </div>
+        </section>
+
+        <!-- Filtros y Buscador -->
+        <section class="relative -mt-8 z-10 max-w-6xl mx-auto px-6">
+            <div class="bg-white rounded-2xl shadow-xl shadow-gray-200/50 p-6 md:p-8 flex flex-col md:flex-row items-end gap-5 border border-gray-100">
+                
+                <!-- Buscador Keyword -->
+                <div class="w-full md:w-2/5">
+                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">¿Qué quieres estudiar?</label>
+                    <div class="relative">
+                        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input type="text" placeholder="Ej: Desarrollo de software, cocina, contabilidad..." class="w-full pl-11 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-sena/30 focus:border-sena outline-none transition-all text-sm">
+                    </div>
+                </div>
+
+                <!-- Modality Combobox -->
+                <div class="w-full md:w-1/4">
+                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Modalidad</label>
+                    <select class="w-full px-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-sena/30 focus:border-sena outline-none transition-all text-sm text-gray-700 cursor-pointer appearance-none relative">
+                        <option value="">Todas las modalidades</option>
+                        <option value="virtual">Virtual</option>
+                        <option value="presencial">Presencial</option>
+                        <option value="distancia">A Distancia</option>
+                    </select>
+                </div>
+
+                <!-- Level Combobox -->
+                <div class="w-full md:w-1/4">
+                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Nivel de Formación</label>
+                    <select class="w-full px-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-sena/30 focus:border-sena outline-none transition-all text-sm text-gray-700 cursor-pointer appearance-none">
+                        <option value="">Todos los niveles</option>
+                        <option value="tecnico">Técnico</option>
+                        <option value="tecnologo">Tecnólogo</option>
+                        <option value="especializacion">Especialización Tecnológica</option>
+                        <option value="operario">Operario / Auxiliar</option>
+                    </select>
+                </div>
+
+                <!-- Botón Buscar -->
+                <div class="w-full md:w-auto">
+                    <button class="w-full md:w-auto px-8 py-3.5 bg-sena text-white font-semibold rounded-xl hover:bg-sena-dark transition-colors shadow-md shadow-sena/20 flex items-center justify-center gap-2">
+                        <span>Buscar</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados Grilla -->
+        <section class="max-w-7xl mx-auto px-6 py-16">
+            
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-bold text-dark">Programas <span class="text-sena">Destacados</span></h2>
+                <span class="text-sm font-medium text-gray-500 bg-white border border-gray-200 px-4 py-1.5 rounded-full shadow-sm">Se encontraron 24 resultados</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="programs-grid">
+                
+                <!-- Card 1 -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-sena/30 hover:shadow-xl hover:shadow-sena/5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Programación" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/90 backdrop-blur text-sena text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Tecnólogo</span>
+                            <span class="bg-dark/90 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                                Virtual
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-sena transition-colors line-clamp-2">Tecnología en Análisis y Desarrollo de Software</h3>
+                        <p class="text-sm text-gray-500 mb-6 line-clamp-3 flex-grow">Aprende a diseñar, desarrollar y probar aplicaciones web y móviles utilizando las tecnologías frontend y backend demandadas por la industria tecnológica moderna.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-2 text-sm text-gray-500 font-medium">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 27 Meses
+                            </div>
+                            <a href="register.html" class="text-sena font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                                Inscribirse <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-sena/30 hover:shadow-xl hover:shadow-sena/5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1554774853-719586f82d77?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Administración" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/90 backdrop-blur text-sena text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Tecnólogo</span>
+                            <span class="bg-sena-light text-sena-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                Presencial
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-sena transition-colors line-clamp-2">Tecnología en Gestión Administrativa</h3>
+                        <p class="text-sm text-gray-500 mb-6 line-clamp-3 flex-grow">Domina procesos organizacionales, gestión de recursos humanos y herramientas de planeación estratégica para hacer más competitivas a las empresas.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-2 text-sm text-gray-500 font-medium">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 24 Meses
+                            </div>
+                            <a href="register.html" class="text-sena font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                                Inscribirse <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-sena/30 hover:shadow-xl hover:shadow-sena/5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544150650-dd3b118b76da?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Diseño Gráfico" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/90 backdrop-blur text-sena text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Técnico</span>
+                            <span class="bg-dark/90 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                                Virtual
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-sena transition-colors line-clamp-2">Técnico en Integración de Contenidos Digitales</h3>
+                        <p class="text-sm text-gray-500 mb-6 line-clamp-3 flex-grow">Desarrolla habilidades creativas en diseño gráfico, edición de video y usabilidad para medios inmersivos e interfaces web profesionales.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-2 text-sm text-gray-500 font-medium">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 15 Meses
+                            </div>
+                            <a href="register.html" class="text-sena font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                                Inscribirse <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-sena/30 hover:shadow-xl hover:shadow-sena/5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542385151-efd9ed16abdb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sistemas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/90 backdrop-blur text-sena text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Técnico</span>
+                            <span class="bg-sena-light text-sena-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                Presencial
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-sena transition-colors line-clamp-2">Técnico en Sistemas Telemáticos</h3>
+                        <p class="text-sm text-gray-500 mb-6 line-clamp-3 flex-grow">Instalación y mantenimiento de redes locales (LAN/WLAN) y soporte operativo a infraestructura tecnológica IT de las organizaciones.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-2 text-sm text-gray-500 font-medium">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 12 Meses
+                            </div>
+                            <a href="register.html" class="text-sena font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                                Inscribirse <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5 -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-sena/30 hover:shadow-xl hover:shadow-sena/5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Comercio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/90 backdrop-blur text-sena text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Especialización</span>
+                            <span class="bg-dark/90 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                                Virtual
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-sena transition-colors line-clamp-2">Especialización en Comercio Electrónico</h3>
+                        <p class="text-sm text-gray-500 mb-6 line-clamp-3 flex-grow">Crea planes de negocio digitales estructurando logística, pagos y márqueting mediante analítica digital B2B y B2C.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-2 text-sm text-gray-500 font-medium">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 6 Meses
+                            </div>
+                            <a href="register.html" class="text-sena font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                                Inscribirse <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6 -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-sena/30 hover:shadow-xl hover:shadow-sena/5 transition-all duration-300 group flex flex-col h-full">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Recursos Humanos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/90 backdrop-blur text-sena text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Técnico</span>
+                            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                                A Distancia
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-sena transition-colors line-clamp-2">Técnico en Asistencia en Riesgos Locales</h3>
+                        <p class="text-sm text-gray-500 mb-6 line-clamp-3 flex-grow">Identifica, evalúa y controla factores de riesgo en el ambiente laboral fomentando sistemas de seguridad y salud (SST) empresariales.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-2 text-sm text-gray-500 font-medium">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 15 Meses
+                            </div>
+                            <a href="register.html" class="text-sena font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                                Inscribirse <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Botón Cargar Más "Infinite Grid" -->
+            <div class="mt-16 text-center">
+                <button id="load-more-btn" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white border-2 border-gray-200 text-gray-600 font-semibold rounded-full hover:border-sena hover:text-sena transition-all duration-300 shadow-sm focus:outline-none">
+                    <svg class="w-5 h-5 animate-spin hidden" id="loading-spinner" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span id="load-btn-text">Cargar más programas</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="assets/logo.png" alt="Logo de Zajuna" class="w-8 h-8 object-contain">
+                        <span class="text-xl font-bold text-dark"><span class="text-sena tracking-widest uppercase">ZAJUNA</span></span>
+                    </a>
+                    <p class="text-gray-500 text-sm mb-6 max-w-sm">
+                        Sistema integral para la gestión del aprendizaje, articulado con Sofia Plus para brindar la mejor experiencia a los aprendices SENA.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-dark mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="programs.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Oferta Educativa</a></li>
+                        <li><a href="login.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Ingresar a LMS</a></li>
+                        <li><a href="faq.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Centro de ayuda</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-dark mb-4">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="terms.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Términos de uso</a></li>
+                        <li><a href="privacy.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Política de privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-400">
+                <p>© 2026 Servicio Nacional de Aprendizaje SENA - Todos los derechos reservados.</p>
+                <div class="mt-4 md:mt-0 flex items-center gap-4">
+                    <a href="#" class="hover:text-sena transition-colors">Facebook</a>
+                    <a href="#" class="hover:text-sena transition-colors">Twitter</a>
+                    <a href="#" class="hover:text-sena transition-colors">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            if(menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('animate-fade-in-down'); // if using custom animation, else just removing hidden works
+            } else {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Simulate Load More "Infinite" Grid
+        const loadMoreBtn = document.getElementById('load-more-btn');
+        const spinner = document.getElementById('loading-spinner');
+        const btnText = document.getElementById('load-btn-text');
+        const grid = document.getElementById('programs-grid');
+
+        // Copy a card structure template to mock dynamic load
+        const renderMockCard = () => {
+            return `
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-sena/30 hover:shadow-xl hover:shadow-sena/5 transition-all duration-300 group flex flex-col h-full opacity-0 transform translate-y-4" style="animation: fadeUp 0.6s ease forwards;">
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nuevo Curso" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="bg-white/90 backdrop-blur text-sena text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Técnico</span>
+                            <span class="bg-sena-light text-sena-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                Presencial
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-sena transition-colors line-clamp-2">Técnico en Logística Empresarial</h3>
+                        <p class="text-sm text-gray-500 mb-6 line-clamp-3 flex-grow">Domina procesos de almacenamiento, inventarios y cadena de suministro dentro del flujo comercial internacional de bienes y servicios modernos.</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-2 text-sm text-gray-500 font-medium">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> 12 Meses
+                            </div>
+                            <a href="register.html" class="text-sena font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                                Inscribirse <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `;
+        };
+
+        // Add CSS for fadeUp animation dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        loadMoreBtn.addEventListener('click', () => {
+            // UI Loading state
+            btnText.textContent = "Cargando...";
+            spinner.classList.remove('hidden');
+            loadMoreBtn.classList.add('cursor-not-allowed', 'opacity-80');
+            loadMoreBtn.disabled = true;
+
+            // Simulate Network Request (1 second)
+            setTimeout(() => {
+                // inject 3 new cards
+                for (let i = 0; i < 3; i++) {
+                    grid.insertAdjacentHTML('beforeend', renderMockCard());
+                }
+                
+                // Restore UI State
+                btnText.textContent = "Cargar más programas";
+                spinner.classList.add('hidden');
+                loadMoreBtn.classList.remove('cursor-not-allowed', 'opacity-80');
+                loadMoreBtn.disabled = false;
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

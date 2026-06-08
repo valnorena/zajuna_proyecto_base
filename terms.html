@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Términos de Uso — ZAJUNA</title>
+    <meta name="description" content="Términos y condiciones de uso del portal Zajuna y Sofia Plus del Servicio Nacional de Aprendizaje.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sena: { DEFAULT:'#39A900', dark:'#2D8600', light:'#E8F5E0' },
+              accent: '#FF6B35',
+              dark: '#0F172A',
+            },
+            fontFamily: { inter: ['Inter','sans-serif'] },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="font-inter text-gray-800 antialiased bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="assets/logo.png" alt="Logo de Zajuna" class="w-9 h-9 object-contain">
+                <span class="text-xl font-bold text-dark"><span class="text-sena tracking-widest uppercase">ZAJUNA</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-sm font-medium hover:text-sena transition-colors">Inicio</a>
+                <a href="programs.html" class="text-sm font-medium hover:text-sena transition-colors">Oferta Educativa</a>
+                <a href="faq.html" class="text-sm font-medium hover:text-sena transition-colors">Centro de Ayuda</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="login.html" class="hidden md:inline-flex px-5 py-2 text-sm font-semibold text-sena border-2 border-sena rounded-full hover:bg-sena hover:text-white transition-all duration-300">Iniciar sesión</a>
+                <a href="register.html" class="px-5 py-2 text-sm font-semibold text-white bg-sena rounded-full hover:bg-sena-dark transition-all duration-300 shadow-lg shadow-sena/25">Registrarse</a>
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600 hover:text-sena" aria-label="Menú">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 shadow-lg absolute w-full left-0">
+            <a href="index.html" class="block text-sm font-medium hover:text-sena">Inicio</a>
+            <a href="programs.html" class="block text-sm font-medium hover:text-sena">Oferta Educativa</a>
+            <a href="faq.html" class="block text-sm font-medium hover:text-sena">Centro de Ayuda</a>
+            <hr class="border-gray-100">
+            <a href="login.html" class="block text-sm font-semibold text-sena">Iniciar sesión</a>
+            <a href="register.html" class="block text-sm font-semibold text-sena">Registrarse</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-grow pt-16">
+        
+        <!-- Header Documento -->
+        <div class="bg-dark pt-16 pb-24 text-center px-6 border-b-4 border-sena">
+            <div class="max-w-3xl mx-auto">
+                <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4">Términos de Uso</h1>
+                <p class="text-gray-400 text-lg">Última actualización: Agosto de 2026. Servicio Nacional de Aprendizaje SENA.</p>
+            </div>
+        </div>
+
+        <!-- Cuerpo Legal -->
+        <article class="max-w-4xl mx-auto px-6 -mt-12 mb-20">
+            <div class="bg-white rounded-2xl shadow-xl shadow-gray-200/50 p-8 md:p-12 border border-gray-100 text-gray-700 leading-relaxed space-y-8 text-sm md:text-base">
+                
+                <p class="text-lg font-medium text-gray-900">
+                    Avisos Legales y Condiciones Generales de Uso del Portal Web Institucional y Plataformas Integradas (Zajuna y Sofia Plus).
+                </p>
+                <hr class="border-gray-100">
+
+                <section>
+                    <h2 class="text-2xl font-bold text-dark mb-4 drop-shadow-sm flex items-center gap-2">
+                        <span class="w-6 h-6 rounded bg-sena-light text-sena flex items-center justify-center text-sm">1</span> 
+                        Condiciones Generales
+                    </h2>
+                    <p class="mb-4">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Proin faucibus aliquet purus id tincidunt. <strong>El Servicio Nacional de Aprendizaje SENA</strong> proporciona esta plataforma con el fin de facilitar el acceso a la formación virtual y a los procesos de matrícula académica.
+                    </p>
+                    <p>
+                        Cras elementum interdum felis, in cursus nulla eleifend nec. Praesent venenatis orci nec tortor dictum, at dignissim quam consequat. Aenean eu dui non purus eleifend auctor id ut mauris. Quisque sollicitudin quam ac purus egestas elementum.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold text-dark mb-4 drop-shadow-sm flex items-center gap-2">
+                        <span class="w-6 h-6 rounded bg-sena-light text-sena flex items-center justify-center text-sm">2</span> 
+                        Responsabilidades del Aprendiz
+                    </h2>
+                    <p class="mb-4">
+                        El acceso al portal <span class="bg-gray-100 px-2 py-0.5 rounded font-mono text-xs">zajuna.sena.edu.co</span> exige por parte del usuario el uso responsable de las credenciales otorgadas. Pellentesque id elementum erat. Suspendisse eu est in ipsum tincidunt tempor. Nam sodales turpis eget dolor efficitur, laoreet venenatis tellus pellentesque:
+                    </p>
+                    <ul class="list-disc pl-6 space-y-2 mb-4 marker:text-sena">
+                        <li>In cursus nulla eleifend nec dignissim quam consequat.</li>
+                        <li>Prohibición estricta sobre la suplantación de identidad en pruebas y evaluaciones.</li>
+                        <li>Duis eu nunc id nunc fermentum ullamcorper.</li>
+                        <li>Mantenimiento del respeto en foros inter-aprendices ("Netiqueta SENA").</li>
+                    </ul>
+                    <p>
+                        Suspendisse consequat felis sed libero bibendum, porta vehicula sem tempus. Phasellus aliquet felis non nunc lobortis vehicula. In vel leo at neque tempus viverra in non nunc.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold text-dark mb-4 drop-shadow-sm flex items-center gap-2">
+                        <span class="w-6 h-6 rounded bg-sena-light text-sena flex items-center justify-center text-sm">3</span> 
+                        Derechos de Propiedad Intelectual
+                    </h2>
+                    <p class="mb-4">
+                        Ut pharetra sem eget urna imperdiet laoreet. Vivamus at nulla lectus. Nam cursus metus sed dolor suscipit tincidunt. Interdum et malesuada fames ac ante ipsum primis in faucibus. Morbi non pretium nunc. Todos los recursos educativos, scorms, simuladores y bibliografía disponibles pertenecen al Estado Colombiano y están protegidos por <em>derechos de autor y propiedad intelectual</em>.
+                    </p>
+                    <p>
+                        Cras nec accumsan nisl, vel tempus nibh. Aliquam nec mauris dui. Vestibulum vel justo sed arcu convallis ullamcorper in in turpis. Proin elementum neque sit amet massa consectetur luctus.
+                    </p>
+                </section>
+
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-xl mt-8">
+                    <h3 class="font-bold text-gray-900 mb-2">Aceptación de Términos</h3>
+                    <p class="text-blue-800 text-sm">Al iniciar sesión en la plataforma Zajuna o Sofia Plus mediante sus credenciales institucionales, usted consiente de manera automática y explícita acatar el reglamento general estudiantil del SENA y los términos de uso informáticos expuestos previamente en este contrato cívico digital.</p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <img src="assets/logo.png" alt="Logo de Zajuna" class="w-8 h-8 object-contain">
+                        <span class="text-xl font-bold text-dark"><span class="text-sena tracking-widest uppercase">ZAJUNA</span></span>
+                    </a>
+                    <p class="text-gray-500 text-sm mb-6 max-w-sm">
+                        Sistema integral para la gestión del aprendizaje, articulado con Sofia Plus para brindar la mejor experiencia a los aprendices SENA.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-dark mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="programs.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Oferta Educativa</a></li>
+                        <li><a href="login.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Ingresar a LMS</a></li>
+                        <li><a href="faq.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Centro de ayuda</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-dark mb-4">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="terms.html" class="text-sena font-medium text-sm transition-colors">Términos de uso</a></li>
+                        <li><a href="privacy.html" class="text-gray-500 hover:text-sena text-sm transition-colors">Política de privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-400">
+                <p>© 2026 Servicio Nacional de Aprendizaje SENA - Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            if(menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
